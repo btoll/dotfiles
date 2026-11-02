@@ -33,7 +33,12 @@ PACKAGES=(
     bash-completion
     bat
     bc
+    bpftool
+    bpftrace
     bsdmainutils
+    build-essential # includes gcc and make.
+    ca-certificates
+    clang
     cowsay
     curl
     debootstrap
@@ -48,14 +53,18 @@ PACKAGES=(
     i3lock
     i3status
     iproute2 # Installs `ss`.
+    iputils-ping
     kitty
     libncurses-dev # Needed to compile Vim with python3.
-    podman # Unfortunately, needed by some Vim plugins.
-    python3
+    llvm
+    podman
+    python3 # Unfortunately, needed by some Vim plugins.
     python3-dev # Needed to compile Vim with python3.
     python3-pip
     silversearcher-ag
     stow
+    strace
+    tcpdump
     tmux
     tree
     # Install the `setxkbmap` binary needed by `.bash_options` (sets caps lock to ctrl key).
