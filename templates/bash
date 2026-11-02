@@ -64,3 +64,17 @@ do
     shift
 done
 
+declare -A NODES=(
+    [0]="192.168.122.100|control-plane|4096"
+    [1]="192.168.122.101|node1|2048"
+    [2]="192.168.122.102|node2|2048"
+)
+
+for i in 0 1 2
+do
+    IFS='|' read -r IP HOSTNAME MEMORY <<< "${NODES[$i]}"
+
+    CMD="cd '$DIR' && source make_preseed.sh && make_preseed $IP $HOSTNAME $USERNAME && bash install.sh --name $HOSTNAME --memory $MEMORY"
+    tmux send-keys -t "$SESSION":0.$i "$CMD" C-m
+done
+
