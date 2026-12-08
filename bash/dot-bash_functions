@@ -1,6 +1,17 @@
 #!/bin/bash
 #shellcheck disable=2155
 
+assemble () {
+    local name="$1"
+    if [ "$#" -eq 0 ]
+    then
+        printf "%b Not enough arguments.\n" "$ERROR"
+        printf "Usage: assemble <NAME>\n"
+    else
+        as "$name.s" -o "$name.o" && ld "$name.o" -o "$name"
+    fi
+}
+
 bag() {
     if [ "$#" -eq 0 ]
     then

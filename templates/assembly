@@ -1,10 +1,12 @@
-main:
-    push %rbp           # Save RBP (callee-saved)
-    mov %rsp, %rbp      # Set up stack frame
-    push %rbx           # Save RBX if you'll use it (callee-saved)
+.intel_syntax noprefix
+.global _start
 
-    # ... your code ...
+.text
+    _start:
 
-    pop %rbx            # Restore RBX
-    pop %rbp            # Restore RBP
-    ret
+    exit:
+        mov eax, 60     # 60 is the exit system call
+        xor edi, edi    # status code 0
+        syscall
+
+.data
